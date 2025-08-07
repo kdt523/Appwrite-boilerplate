@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 
 const Footer = () => {
     return (
-        <footer className="bg-gray-900 text-white">
+        <footer className="bg-black text-white">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
                     <div className="md:col-span-1">
@@ -20,41 +20,41 @@ const Footer = () => {
                     <div>
                         <h3 className="text-white font-semibold mb-4">Product</h3>
                         <ul className="space-y-2 text-sm">
-                            <li><Link to="/" className="text-gray-400 hover:text-white">Features</Link></li>
-                            <li><Link to="/" className="text-gray-400 hover:text-white">Enterprise</Link></li>
-                            <li><Link to="/" className="text-gray-400 hover:text-white">Security</Link></li>
-                            <li><Link to="/" className="text-gray-400 hover:text-white">Pricing</Link></li>
+                            <li><Link to="/" className="text-white hover:text-gray-300">Features</Link></li>
+                            <li><Link to="/" className="text-white hover:text-gray-300">Enterprise</Link></li>
+                            <li><Link to="/" className="text-white hover:text-gray-300">Security</Link></li>
+                            <li><Link to="/" className="text-white hover:text-gray-300">Pricing</Link></li>
                         </ul>
                     </div>
                     
                     <div>
                         <h3 className="text-white font-semibold mb-4">Resources</h3>
                         <ul className="space-y-2 text-sm">
-                            <li><Link to="/" className="text-gray-400 hover:text-white">Documentation</Link></li>
-                            <li><Link to="/" className="text-gray-400 hover:text-white">API Reference</Link></li>
-                            <li><Link to="/" className="text-gray-400 hover:text-white">Blog</Link></li>
-                            <li><Link to="/" className="text-gray-400 hover:text-white">FAQ</Link></li>
+                            <li><Link to="/" className="text-white hover:text-gray-300">Documentation</Link></li>
+                            <li><Link to="/" className="text-white hover:text-gray-300">API Reference</Link></li>
+                            <li><Link to="/" className="text-white hover:text-gray-300">Blog</Link></li>
+                            <li><Link to="/" className="text-white hover:text-gray-300">FAQ</Link></li>
                         </ul>
                     </div>
                     
                     <div>
                         <h3 className="text-white font-semibold mb-4">Company</h3>
                         <ul className="space-y-2 text-sm">
-                            <li><Link to="/" className="text-gray-400 hover:text-white">About</Link></li>
-                            <li><Link to="/" className="text-gray-400 hover:text-white">Careers</Link></li>
-                            <li><Link to="/" className="text-gray-400 hover:text-white">Contact</Link></li>
-                            <li><Link to="/" className="text-gray-400 hover:text-white">Legal</Link></li>
+                            <li><Link to="/" className="text-white hover:text-gray-300">About</Link></li>
+                            <li><Link to="/" className="text-white hover:text-gray-300">Careers</Link></li>
+                            <li><Link to="/" className="text-white hover:text-gray-300">Contact</Link></li>
+                            <li><Link to="/" className="text-white hover:text-gray-300">Legal</Link></li>
                         </ul>
                     </div>
                 </div>
                 
                 <div className="border-t border-gray-800 mt-16 pt-8 flex flex-col md:flex-row justify-between items-center">
-                    <p className="text-gray-400 text-sm">
+                    <p className="text-white text-sm">
                         © 2024 Your App. All rights reserved.
                     </p>
                     <div className="flex space-x-6 mt-4 md:mt-0">
-                        <Link to="/" className="text-gray-400 hover:text-white text-sm">Privacy Policy</Link>
-                        <Link to="/" className="text-gray-400 hover:text-white text-sm">Terms of Service</Link>
+                        <Link to="/" className="text-white hover:text-gray-300 text-sm">Privacy Policy</Link>
+                        <Link to="/" className="text-white hover:text-gray-300 text-sm">Terms of Service</Link>
                     </div>
                 </div>
             </div>

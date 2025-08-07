@@ -1,5 +1,5 @@
 import { useContext } from 'react';
-import { AuthContext } from './AuthContext.jsx';
+import { AuthContext } from './AuthContextCore';
 
 const useAuth = () => {
     const context = useContext(AuthContext);

@@ -1,8 +1,6 @@
-import { createContext, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
+import { AuthContext } from './AuthContextCore';
 import authService from '../appwrite/auth';
-
-// Create the context
-export const AuthContext = createContext({});
 
 export const AuthProvider = ({ children }) => {
     const [user, setUser] = useState(null);
@@ -31,13 +29,25 @@ export const AuthProvider = ({ children }) => {
     const login = async (credentials) => {
         try {
             setLoading(true);
+            console.log('AuthContext: Starting login...');
             const session = await authService.login(credentials);
+            console.log('AuthContext: Login successful, session:', session);
             const userData = await authService.getCurrentUser();
+            console.log('AuthContext: User data:', userData);
             setUser(userData);
             return { success: true, data: session };
         } catch (error) {
-            return { success: false, error: error.message };
+            console.error('AuthContext: Login error caught:', error);
+            console.error('AuthContext: Error message:', error.message);
+            console.error('AuthContext: Error stack:', error.stack);
+            
+            // Ensure we always return a proper error message
+            const errorMessage = error.message || error.toString() || 'Login failed. Please try again.';
+            console.log('AuthContext: Returning error response:', { success: false, error: errorMessage });
+            
+            return { success: false, error: errorMessage };
         } finally {
+            console.log('AuthContext: Setting loading to false');
             setLoading(false);
         }
     };
@@ -77,6 +87,18 @@ export const AuthProvider = ({ children }) => {
         }
     };
 
+    const updatePassword = async (passwordData) => {
+        try {
+            setLoading(true);
+            const result = await authService.updatePassword(passwordData);
+            return { success: true, data: result };
+        } catch (error) {
+            return { success: false, error: error.message };
+        } finally {
+            setLoading(false);
+        }
+    };
+
     const value = {
         user,
         loading,
@@ -84,6 +106,7 @@ export const AuthProvider = ({ children }) => {
         loginWithGoogle,
         register,
         logout,
+        updatePassword,
         isAuthenticated: !!user
     };
 

@@ -1,4 +1,5 @@
 import { Link, useNavigate } from 'react-router-dom';
+import { LogOut, User } from 'lucide-react';
 import useAuth from '../../context/useAuth';
 import Button from '../ui/Button';
 
@@ -48,13 +49,17 @@ const Navbar = () => {
                                 >
                                     Dashboard
                                 </Link>
-                                <span className="text-gray-600 text-sm">Hi, {user?.name}</span>
+                                <span className="text-gray-600 text-sm flex items-center gap-1">
+                                    <User className="h-4 w-4" />
+                                    Hi, {user?.name}
+                                </span>
                                 <Button
                                     variant="outline"
                                     size="sm"
                                     onClick={handleLogout}
-                                    className="border-gray-300 text-gray-600 hover:border-gray-400 hover:text-gray-900"
+                                    className="border-gray-300 text-white hover:border-gray-400 hover:text-white bg-gray-900 hover:bg-gray-800 flex items-center gap-1"
                                 >
+                                    <LogOut className="h-4 w-4" />
                                     Logout
                                 </Button>
                             </>
@@ -64,14 +69,14 @@ const Navbar = () => {
                                     to="/login"
                                     className="text-gray-600 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium"
                                 >
-                                    Sign in
+                                    Log in
                                 </Link>
                                 <Link to="/register">
                                     <Button 
                                         size="sm" 
                                         className="bg-green-700 hover:bg-green-800 text-white rounded-full px-6"
                                     >
-                                        Learn More →
+                                        Sign up
                                     </Button>
                                 </Link>
                             </>

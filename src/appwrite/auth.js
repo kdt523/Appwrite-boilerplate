@@ -67,16 +67,34 @@ export class AuthService {
                 throw new Error("No suitable login method found in Appwrite Account");
             }
         } catch (error) {
-            console.error("Error logging in:", error);
+            console.error("Auth Service - Login failed:", error.message);
+            
+            // ALWAYS throw an error - no matter what
+            let errorMessage = "Invalid email or password. Please check your credentials and try again.";
             
             // Handle specific Appwrite errors with user-friendly messages
-            if (error.code === 401 || error.message.includes("Invalid credentials")) {
-                throw new Error("Invalid email or password. Please check your credentials.");
+            if (error.code === 401) {
+                errorMessage = "Invalid email or password. Please check your credentials and try again.";
             } else if (error.code === 429) {
-                throw new Error("Too many login attempts. Please try again later.");
+                errorMessage = "Too many login attempts. Please try again later.";
+            } else if (error.message && (
+                error.message.includes("Invalid credentials") || 
+                error.message.includes("Invalid email") || 
+                error.message.includes("Invalid password") ||
+                error.message.includes("user (role: guests) missing scope") ||
+                error.message.includes("Invalid `email` param") ||
+                error.message.includes("Invalid `password` param")
+            )) {
+                errorMessage = "Invalid email or password. Please check your credentials and try again.";
+            } else if (error.type === 'user_invalid_credentials') {
+                errorMessage = "Invalid email or password. Please check your credentials and try again.";
             } else {
-                throw new Error(error.message || "Failed to log in. Please try again.");
+                // For any other error, show a generic message but log the details
+                console.error("Auth Service - Unexpected login error:", { code: error.code, type: error.type });
+                errorMessage = "Login failed. Please check your credentials and try again.";
             }
+            
+            throw new Error(errorMessage);
         }
     }
 
@@ -114,6 +132,23 @@ export class AuthService {
             console.error("Error logging out:", error);
             // Don't throw logout errors as they're not critical
             // User might already be logged out
+        }
+    }
+
+    // Update password for existing user (useful for Google OAuth users)
+    async updatePassword({ password, oldPassword = null }) {
+        try {
+            if (oldPassword) {
+                // If user has an existing password
+                await this.account.updatePassword(password, oldPassword);
+            } else {
+                // For Google OAuth users who don't have a password yet
+                await this.account.updatePassword(password);
+            }
+            return { success: true };
+        } catch (error) {
+            console.error("Error updating password:", error);
+            throw new Error(error.message || "Failed to update password. Please try again.");
         }
     }
 
