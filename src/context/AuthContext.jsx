@@ -64,6 +64,18 @@ export const AuthProvider = ({ children }) => {
         }
     };
 
+    const signupWithGoogle = async () => {
+        try {
+            setLoading(true);
+            await authService.signupWithGoogle();
+            // Note: User will be redirected to complete registration
+            return { success: true };
+        } catch (error) {
+            setLoading(false);
+            return { success: false, error: error.message };
+        }
+    };
+
     const register = async (credentials) => {
         try {
             setLoading(true);
@@ -104,6 +116,7 @@ export const AuthProvider = ({ children }) => {
         loading,
         login,
         loginWithGoogle,
+        signupWithGoogle,
         register,
         logout,
         updatePassword,

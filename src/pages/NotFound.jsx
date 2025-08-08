@@ -4,7 +4,7 @@ import { Home, ArrowLeft } from 'lucide-react';
 
 const NotFound = () => {
     return (
-        <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100 px-4 sm:px-6 lg:px-8">
+        <div className="min-h-screen flex items-center justify-center bg-gray-100 px-4 sm:px-6 lg:px-8">
             <div className="max-w-lg w-full text-center space-y-8">
                 <div className="space-y-4">
                     <div className="text-9xl font-bold text-gray-900 opacity-20">404</div>
